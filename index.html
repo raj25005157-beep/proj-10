@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taste & Share Recipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <h1>Taste & Share</h1>
+    <nav>
+      <a href="#recipes">Recipes</a>
+      <a href="#submit">Submit Recipe</a>
+    </nav>
+  </header>
+
+  <!-- Search -->
+  <section class="search">
+    <input type="text" id="searchBar" placeholder="Search recipes...">
+    <button onclick="searchRecipes()">Search</button>
+  </section>
+
+  <!-- Recipes -->
+  <section id="recipes" class="section">
+    <h2>Featured Recipes</h2>
+    <div class="recipe-grid" id="recipeGrid">
+      <div class="recipe-card">
+        <img src="pasta.jpg" alt="Pasta">
+        <h3>Classic Pasta</h3>
+        <p>A simple Italian pasta recipe with tomato sauce.</p>
+        <div class="rating">⭐⭐⭐⭐☆</div>
+      </div>
+      <div class="recipe-card">
+        <img src="cake.jpg" alt="Chocolate Cake">
+        <h3>Chocolate Cake</h3>
+        <p>Rich and moist chocolate cake with frosting.</p>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="recipe-card">
+        <img src="salad.jpg" alt="Salad">
+        <h3>Fresh Salad</h3>
+        <p>Healthy salad with greens, nuts, and vinaigrette.</p>
+        <div class="rating">⭐⭐⭐☆☆</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit Recipe -->
+  <section id="submit" class="section">
+    <h2>Submit Your Recipe</h2>
+    <form id="recipeForm">
+      <div class="field">
+        <label for="title">Recipe Title</label>
+        <input type="text" id="title" required>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" required></textarea>
+      </div>
+      <div class="field">
+        <label for="image">Image URL</label>
+        <input type="url" id="image">
+      </div>
+      <button type="submit">Submit Recipe</button>
+    </form>
+    <p id="status"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2025 Taste & Share Blog</p>
+  </footer>
+
+  <script>
+    // Simple search filter
+    function searchRecipes(){
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      const cards = document.querySelectorAll('.recipe-card');
+      cards.forEach(card=>{
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    // Handle recipe submission
+    const form = document.getElementById('recipeForm');
+    const grid = document.getElementById('recipeGrid');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const description = document.getElementById('description').value;
+      const image = document.getElementById('image').value || 'placeholder.jpg';
+
+      const card = document.createElement('div');
+      card.className = 'recipe-card';
+      card.innerHTML = `
+        <img src="${image}" alt="${title}">
+        <h3>${title}</h3>
+        <p>${description}</p>
+        <div class="rating">⭐⭐☆☆☆</div>
+      `;
+      grid.appendChild(card);
+      form.reset();
+      status.textContent = "Recipe submitted successfully!";
+    });
+  </script>
+</body>
+</html>
